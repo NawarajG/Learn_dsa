@@ -1,0 +1,1069 @@
+Part 2: Algorithm Analysis
+Level 4: Time and Space Complexity — Complete DSA Study Notes with Python
+Level 4
+Beginner to Advanced
+Python + DSA
+
+This is one of the most important stages in your DSA journey.
+
+In Level 1, you learned how to write programs and solve basic problems. Now, you will learn how to determine whether your solutions are efficient.
+
+Imagine two programmers solve the same problem:
+- Programmer A solves it using 1,000 operations.
+- Programmer B solves it using 100,000 operations.
+Both solutions may produce the correct answer, but Programmer A has developed a more efficient solution.
+
+Algorithm analysis helps us understand how efficiently an algorithm uses time and memory as the input size increases.
+
+By completing this level, you should be able to:
+1. Calculate the time complexity of Python code.
+2. Understand Big O, Big Omega, and Big Theta.
+3. Analyze single loops, nested loops, and recursion.
+4. Calculate auxiliary space and recursion stack space.
+5. Compare different algorithms.
+6. Identify inefficient solutions and improve them.
+7. Explain the complexity of your LeetCode solutions.
+Part 1: Time Complexity
+1. What is Time Complexity?
+Time complexity describes how the number of operations performed by an algorithm grows as the input size increases.
+
+It does not primarily measure the actual execution time in seconds.
+
+Instead, it measures the growth of computational work.
+Example 1: Finding an element
+numbers = [10, 20, 30, 40, 50]print(numbers[2])
+
+
+The program accesses an element directly using its index.
+
+Whether the list contains 5 elements or 5 million elements, direct list indexing takes constant time.
+
+Time complexity: \(O(1)\).
+Example 2: Printing all elements
+numbers = [10, 20, 30, 40, 50]for number in numbers:    print(number)
+
+
+If the list contains:
+- 5 elements → approximately 5 iterations.
+- 100 elements → approximately 100 iterations.
+- 1,000 elements → approximately 1,000 iterations.
+The number of operations grows proportionally with input size.
+
+Time complexity: \(O(n)\).
+
+Here, n represents the input size.
+2. Best-case, Average-case, and Worst-case Complexity
+These describe how an algorithm behaves under different input conditions.
+
+Let's understand them using Linear Search.
+def linear_search(arr, target):    for i in range(len(arr)):        if arr[i] == target:            return i    return -1
+
+
+Suppose:
+arr = [10, 20, 30, 40, 50]
+
+
+Visualizing linear search
+
+Example array: [10, 20, 30, 40, 50]
+Best case — Target is first
+10
+
+20
+
+30
+
+40
+
+50
+
+
+1 comparison
+
+Average case — Target is somewhere in the middle
+10
+
+20
+
+30
+
+40
+
+50
+
+
+Approximately 3 comparisons in this example
+
+Worst case — Target is last or absent
+10
+
+20
+
+30
+
+40
+
+50
+
+
+5 comparisons
+
+
+Case	Meaning	Linear Search
+Best	Minimum operations	O(1)
+Average	Expected operations under an assumed input distribution	O(n)
+Worst	Maximum operations	O(n)
+For a uniformly distributed successful search over the five positions, the average number of comparisons is 3. For an unsuccessful search, it is 5.
+
+Important: Worst-case complexity is commonly used when discussing algorithm efficiency because it provides an upper bound on the work for a given input size.
+3. Counting Operations
+Counting operations means identifying how many times important statements execute.
+
+Consider:
+def example(n):    print("Start")    for i in range(n):        print(i)    print("End")
+
+
+Let's count:
+Operation	Execution count
+Print Start	1
+Loop body	n
+Print End	1
+Total	n + 2
+Therefore:
+\[
+T(n)=n+2
+\]
+
+For Big O analysis, we ignore constants and lower-order terms.
+\[
+\boxed{O(n)}
+\]
+
+Why?
+
+Because as n grows, the linear term dominates the constant terms.
+Another example
+def calculate(n):    total = 0    for i in range(n):        total += i    for j in range(n):        total += j    return total
+
+
+First loop: \(n\)
+
+Second loop: \(n\)
+
+Total:
+\[
+T(n)=n+n=2n
+\]
+
+Therefore:
+\[
+\boxed{O(n)}
+\]
+
+Remember: Two consecutive loops are generally added, not multiplied.
+Part 2: Analyzing Loops
+4. Single Loop Complexity
+A loop that executes n times usually has linear time complexity.
+def print_numbers(n):    for i in range(n):        print(i)
+
+
+Number of iterations: n.
+\[
+\boxed{O(n)}
+\]
+
+5. Constant Loop Complexity
+def example(n):    for i in range(5):        print(i)
+
+
+Even if n becomes very large, the loop executes only five times.
+\[
+\boxed{O(1)}
+\]
+
+6. Loop with Increment by a Fixed Value
+def example(n):    i = 0    while i < n:        print(i)        i += 2
+
+
+The loop executes approximately \(n/2\) times.
+\[
+T(n)=\frac{n}{2}
+\]
+
+Ignoring constant factors:
+\[
+\boxed{O(n)}
+\]
+
+7. Logarithmic Loop Complexity
+This is especially important.
+def example(n):    while n > 1:        n = n // 2        print(n)
+
+
+Suppose the initial value is 16:
+Iteration	n
+Initial	16
+1	8
+2	4
+3	2
+4	1
+The input is divided by 2 after every iteration.
+
+Mathematically:
+\[
+\frac{n}{2^k}=1
+\]
+
+Therefore:
+\[
+2^k=n
+\]
+
+\[
+k=\log_2 n
+\]
+
+Time complexity:
+\[
+\boxed{O(\log n)}
+\]
+
+\[
+\text{Learn more}
+\]
+
+8. Nested Loop Complexity
+A nested loop means one loop executes inside another loop.
+
+Example:
+def example(n):    for i in range(n):        for j in range(n):            print(i, j)
+
+
+The outer loop executes n times.
+
+For every outer iteration, the inner loop also executes n times.
+
+Total operations:
+\[
+T(n)=n\times n=n^2
+\]
+
+\[
+\boxed{O(n^2)}
+\]
+
+8.1 Different-sized nested loops
+def example(n):    for i in range(n):        for j in range(5):            print(i, j)
+
+
+The outer loop executes n times, while the inner loop executes only five times.
+\[
+T(n)=5n
+\]
+
+\[
+\boxed{O(n)}
+\]
+
+8.2 Nested loops with different variables
+def example(n):    for i in range(n):        for j in range(n):            print(i, j)    for k in range(n):        print(k)
+
+
+First nested loop: \(n^2\)
+
+Second loop: \(n\)
+
+Total:
+\[
+T(n)=n^2+n
+\]
+
+\[
+\boxed{O(n^2)}
+\]
+
+8.3 Triangular nested loops
+def example(n):    for i in range(n):        for j in range(i + 1):            print(i, j)
+
+
+The inner loop executes:
+- 1 time
+- 2 times
+- 3 times
+- ...
+- n times
+Total:
+\[
+T(n)=1+2+3+\cdots+n
+\]
+
+Using the arithmetic series formula:
+\[
+T(n)=\frac{n(n+1)}{2}
+\]
+
+Therefore:
+\[
+\boxed{O(n^2)}
+\]
+
+8.4 Nested loops with multiplication
+def example(n):    i = 1    while i < n:        j = 1        while j < n:            print(i, j)            j *= 2        i *= 2
+
+
+Both loops are logarithmic.
+\[
+O(\log n)\times O(\log n)
+\]
+
+\[
+\boxed{O((\log n)^2)}
+\]
+
+Important rules for loop analysis
+Code pattern	Complexity
+One loop from 0 to n	O(n)
+Two consecutive loops of n	O(n)
+Two nested loops of n	O(n²)
+Three nested loops of n	O(n³)
+Loop increments by 2	O(n)
+Loop doubles each iteration	O(log n)
+Nested loops with logarithmic iteration	O((log n)²)
+Part 3: Analyzing Recursive Functions
+9. Complexity of Recursion
+Recursive functions require special attention because each function call may create a new stack frame in memory.
+9.1 Recursion with one recursive call
+def countdown(n):    if n == 0:        return    print(n)    countdown(n - 1)
+
+
+For an input of 5:
+countdown(5)
+countdown(4)
+countdown(3)
+countdown(2)
+countdown(1)
+countdown(0)
+
+
+There are approximately n recursive calls.
+
+Time complexity:
+\[
+\boxed{O(n)}
+\]
+
+Space complexity:
+\[
+\boxed{O(n)}
+\]
+
+Why is the space complexity O(n)?
+
+Because all recursive calls remain on the call stack until the base case is reached.
+9.2 Recursive factorial
+def factorial(n):    if n <= 1:        return 1    return n * factorial(n - 1)
+
+
+The recurrence relation is:
+\[
+T(n)=T(n-1)+O(1)
+\]
+
+Expanding:
+\[
+T(n)=T(n-2)+O(1)+O(1)
+\]
+
+Eventually:
+\[
+T(n)=O(n)
+\]
+
+Therefore:
+- Time: O(n)
+- Auxiliary space: O(n)
+9.3 Recursion with two recursive calls
+Consider Fibonacci:
+def fibonacci(n):    if n <= 1:        return n    return fibonacci(n-1) + fibonacci(n-2)
+
+
+Each call can generate two additional recursive calls.
+
+The recurrence is:
+\[
+T(n)=T(n-1)+T(n-2)+O(1)
+\]
+
+Its time complexity is exponential:
+\[
+\boxed{O(2^n)}
+\]
+
+Its maximum recursion stack depth is:
+\[
+\boxed{O(n)}
+\]
+
+This distinction is important: the number of recursive calls is exponential, but the maximum number of simultaneously active calls is linear.
+9.4 Recursive binary search
+Binary search repeatedly divides a sorted search space into two halves.
+def binary_search(arr, target, left, right):    if left > right:        return -1    mid = (left + right) // 2    if arr[mid] == target:        return mid    elif arr[mid] > target:        return binary_search(arr, target, left, mid - 1)    else:        return binary_search(arr, target, mid + 1, right)
+
+
+At every recursive call, approximately half of the search space is eliminated.
+
+Time:
+\[
+\boxed{O(\log n)}
+\]
+
+Auxiliary space:
+\[
+\boxed{O(\log n)}
+\]
+
+The recursive calls use stack memory.
+9.5 Common recursion complexity patterns
+Recursive pattern	Time complexity	Stack space
+f(n-1)	O(n)	O(n)
+f(n-2) only	O(n)	O(n)
+f(n/2)	O(log n)	O(log n)
+Two calls: f(n-1) and f(n-2)	O(2ⁿ) upper bound	O(n)
+Two calls: f(n/2)	O(n)	O(log n)
+Divide-and-conquer merge sort	O(n log n)	O(n) auxiliary
+These are common patterns, not universal rules. Always derive the recurrence and inspect the number of calls and work performed at each level.
+Part 4: Big O Notation
+10. What is Big O?
+Big O notation describes an asymptotic upper bound on the growth of an algorithm's resource usage.
+
+In beginner DSA discussions, it is commonly used to express worst-case time complexity.
+
+For example:
+\[
+T(n)=3n+5
+\]
+
+We simplify this to:
+\[
+O(n)
+\]
+
+Why?
+
+We ignore:
+1. Constant multipliers.
+2. Lower-order terms.
+Another example:
+\[
+T(n)=4n^2+3n+10
+\]
+
+The dominant term is \(n^2\).
+
+Therefore:
+\[
+\boxed{O(n^2)}
+\]
+
+10.1 Big O — Upper bound
+Big O gives an asymptotic upper bound.
+\[
+f(n)=O(g(n))
+\]
+
+It means that for sufficiently large n, the function does not grow faster than a constant multiple of \(g(n)\).
+10.2 Big Omega — Lower bound
+Big Omega gives an asymptotic lower bound.
+\[
+f(n)=\Omega(g(n))
+\]
+
+It means that the function grows at least as fast as a constant multiple of \(g(n)\), for sufficiently large n.
+10.3 Big Theta — Tight bound
+Big Theta gives an asymptotically tight bound.
+\[
+f(n)=\Theta(g(n))
+\]
+
+It means the function is bounded both above and below by constant multiples of \(g(n)\).
+10.4 Comparison
+Notation	Meaning	Interpretation
+O	Upper bound	At most this growth rate
+Ω	Lower bound	At least this growth rate
+Θ	Tight bound	Same asymptotic growth rate
+Important distinction: Big O is not inherently synonymous with worst-case, nor is Big Omega inherently synonymous with best-case. These notations describe mathematical bounds. Best, average, and worst cases describe input scenarios.
+
+For example, linear search has:
+- Best-case time: \(\Theta(1)\)
+- Average-case time: \(\Theta(n)\), under a suitable uniform-position assumption.
+- Worst-case time: \(\Theta(n)\)
+11. Common Time Complexity Classes
+You must become familiar with these growth rates.
+Complexity	Name	Example
+O(1)	Constant	Array indexing
+O(log n)	Logarithmic	Binary search
+O(n)	Linear	Linear search
+O(n log n)	Linearithmic	Merge sort
+O(n²)	Quadratic	Simple nested loops
+O(n³)	Cubic	Three nested loops
+O(2ⁿ)	Exponential	Naive Fibonacci
+O(n!)	Factorial	Generating all permutations
+11.1 O(1) — Constant
+The number of operations does not depend on input size.
+def get_first(arr):    return arr[0]
+
+
+Time complexity: O(1), assuming the list is nonempty.
+11.2 O(log n) — Logarithmic
+The problem size reduces by a constant factor after each operation.
+def halve(n):    while n > 1:        n //= 2
+
+
+Time complexity: O(log n).
+11.3 O(n) — Linear
+Operations grow proportionally with input size.
+def find_sum(arr):    total = 0    for number in arr:        total += number    return total
+
+
+Time complexity: O(n).
+11.4 O(n log n) — Linearithmic
+Common in efficient comparison-based sorting algorithms.
+numbers = [5, 2, 8, 1, 3]numbers.sort()
+
+
+Python's sorting algorithm, Timsort, has worst-case time complexity O(n log n).
+11.5 O(n²) — Quadratic
+def print_pairs(arr):    for i in arr:        for j in arr:            print(i, j)
+
+
+For an array of size n, the algorithm processes approximately \(n^2\) pairs.
+11.6 O(n³) — Cubic
+def print_triplets(arr):    for i in arr:        for j in arr:            for k in arr:                print(i, j, k)
+
+
+Time complexity: O(n³).
+11.7 O(2ⁿ) — Exponential
+The amount of work approximately doubles when the input increases by one.
+
+Naive recursive Fibonacci is a common example.
+def fib(n):    if n <= 1:        return n    return fib(n - 1) + fib(n - 2)
+
+
+Time complexity: O(2ⁿ).
+11.8 O(n!) — Factorial
+Factorial growth is extremely fast.
+
+A classic example is generating all permutations of n distinct elements.
+from itertools import permutationsdef generate_permutations(arr):    return list(permutations(arr))
+
+
+There are:
+\[
+n!=n\times(n-1)\times\cdots\times1
+\]
+
+possible permutations.
+
+Generating and storing all permutations takes at least \(\Theta(n\cdot n!)\) time and space for the output. The recursive search overhead for permutation generation is often described as O(n!), depending on what is counted.
+12. Comparing Growth Rates
+The following table shows how quickly different complexity classes grow.
+Input size (n)	O(1)	O(log₂ n)	O(n)	O(n log₂ n)	O(n²)
+10	1	4	10	40	100
+100	1	7	100	664	10,000
+1,000	1	10	1,000	9,966	1,000,000
+10,000	1	14	10,000	132,877	100,000,000
+Illustrative growth values, not actual measured execution times.
+
+The important lesson:
+- O(1) and O(log n) scale very well.
+- O(n) is usually manageable for reasonably sized inputs.
+- O(n log n) is efficient for many sorting and divide-and-conquer problems.
+- O(n²) can become expensive.
+- O(2ⁿ) and O(n!) become impractical very quickly.
+Interview tip: Always look at the input constraints. An O(n²) solution might work for 100 elements but become unsuitable for 100,000 elements.
+Part 5: Space Complexity
+13. What is Space Complexity?
+Space complexity describes how an algorithm's memory requirements grow with input size.
+
+It is important because an algorithm can be fast but consume too much memory.
+
+For example:
+def calculate_sum(arr):    total = 0    for number in arr:        total += number    return total
+
+
+The function uses a fixed amount of additional memory regardless of the input size.
+
+Auxiliary space: O(1).
+14. Input Space vs Auxiliary Space
+14.1 Input space
+Memory occupied by the input provided to an algorithm.
+
+For example:
+numbers = [10, 20, 30, 40, 50]
+
+
+The list contains five elements.
+
+If the list contains n elements, its storage is O(n).
+14.2 Auxiliary space
+Additional memory used by an algorithm, excluding the input storage itself.
+
+Example:
+def find_max(arr):    maximum = arr[0]    for number in arr:        if number > maximum:            maximum = number    return maximum
+
+
+Additional variables:
+- maximum
+- number (loop variable)
+The number of additional variables is constant.
+
+Auxiliary space:
+\[
+\boxed{O(1)}
+\]
+
+14.3 Creating another array
+def double_numbers(arr):    result = []    for number in arr:        result.append(number * 2)    return result
+
+
+The function creates a new list containing n elements.
+
+Auxiliary space:
+\[
+\boxed{O(n)}
+\]
+
+This is a key distinction: the input already exists, but result requires additional memory.
+15. Recursion Stack Space
+Every recursive call generally creates a stack frame.
+
+Example:
+def countdown(n):    if n == 0:        return    countdown(n - 1)
+
+
+If n = 5, multiple calls remain active simultaneously.
+
+Maximum recursion depth is proportional to n.
+
+Space complexity:
+\[
+\boxed{O(n)}
+\]
+
+Compare this with iteration:
+def countdown(n):    while n > 0:        n -= 1
+
+
+Auxiliary space:
+\[
+\boxed{O(1)}
+\]
+
+16. In-place Algorithms
+An in-place algorithm modifies the existing input structure rather than creating another collection proportional to the input size.
+
+Example:
+def reverse_array(arr):    left = 0    right = len(arr) - 1    while left < right:        arr[left], arr[right] = arr[right], arr[left]        left += 1        right -= 1    return arr
+
+
+It uses only a constant number of extra variables.
+
+Auxiliary space:
+\[
+\boxed{O(1)}
+\]
+
+Compare:
+def reverse_array(arr):    return arr[::-1]
+
+
+This creates a new list containing the reversed elements.
+
+Auxiliary space:
+\[
+\boxed{O(n)}
+\]
+
+In-place vs non-in-place
+In-place	Non-in-place
+Modifies original structure	Creates another structure
+Usually uses less additional memory	May use more additional memory
+Often useful for memory efficiency	Sometimes easier to implement
+An in-place algorithm does not necessarily mean absolutely zero additional memory. It generally means O(1) auxiliary space.
+17. Space-Time Trade-offs
+Sometimes we can make an algorithm faster by using additional memory.
+
+Example: Checking duplicates.
+Approach A: Nested loops
+def has_duplicates(arr):    for i in range(len(arr)):        for j in range(i + 1, len(arr)):            if arr[i] == arr[j]:                return True    return False
+
+
+- Time: O(n²)
+- Auxiliary space: O(1)
+Approach B: Using a set
+def has_duplicates(arr):    seen = set()    for number in arr:        if number in seen:            return True        seen.add(number)    return False
+
+
+- Average time: O(n)
+- Auxiliary space: O(n)
+The second approach uses more memory but is generally faster.
+
+This is called a space-time trade-off.
+Part 6: Complexity Analysis of Algorithms
+18. Analyzing Python Code Step by Step
+Now let's combine everything.
+
+When analyzing code, follow these rules:
+1. Identify the input size (n).
+2. Count how many times each operation executes.
+3. Analyze each loop independently.
+4. Multiply the iteration counts of nested loops.
+5. Add the complexities of consecutive operations.
+6. Identify the dominant term.
+7. Analyze additional memory separately.
+Example 1: Single loop
+def example(n):    total = 0    for i in range(n):        total += i    return total
+
+
+Analysis:
+Operation	Complexity
+Initialize total	O(1)
+Loop	O(n)
+Addition per iteration	O(1)
+Return	O(1)
+Total:
+\[
+T(n)=O(1)+O(n)+O(1)
+\]
+
+Time: O(n)
+
+Auxiliary space: O(1)
+Example 2: Two consecutive loops
+def example(n):    for i in range(n):        print(i)    for j in range(n):        print(j)
+
+
+\[
+T(n)=n+n=2n
+\]
+
+Time: O(n)
+
+Auxiliary space: O(1)
+Example 3: Nested loops
+def example(n):    for i in range(n):        for j in range(n):            print(i, j)
+
+
+\[
+T(n)=n\times n=n^2
+\]
+
+Time: O(n²)
+
+Auxiliary space: O(1)
+Example 4: Nested loops with different limits
+def example(n, m):    for i in range(n):        for j in range(m):            print(i, j)
+
+
+The outer loop runs n times.
+
+The inner loop runs m times.
+\[
+\boxed{O(n\times m)}
+\]
+
+This is important. Do not automatically write O(n²) when the input dimensions are different.
+Example 5: Loop followed by logarithmic loop
+def example(n):    for i in range(n):        print(i)    x = n    while x > 1:        x //= 2
+
+
+First loop:
+\[
+O(n)
+\]
+
+Second loop:
+\[
+O(\log n)
+\]
+
+Total:
+\[
+O(n+\log n)
+\]
+
+Dominant term:
+\[
+\boxed{O(n)}
+\]
+
+Example 6: Nested loop with a dependent condition
+def example(n):    for i in range(n):        j = i        while j < n:            j += 1
+
+
+The inner loop executes:
+- n times for the first outer iteration.
+- n-1 times for the second.
+- n-2 times for the third.
+- ...
+- 1 time for the final iteration.
+Total:
+\[
+T(n)=n+(n-1)+\cdots+1
+\]
+
+\[
+T(n)=\frac{n(n+1)}{2}
+\]
+
+Time: O(n²)
+
+This is a common interview pattern.
+19. Complexity of Common Python Operations
+You should memorize these approximate complexities because they frequently appear in DSA problems.
+Python list operations
+Operation	Average / typical time
+arr[i]	O(1)
+arr[i] = x	O(1)
+len(arr)	O(1)
+arr.append(x)	O(1) amortized
+arr.pop()	O(1)
+arr.pop(0)	O(n)
+arr.insert(0, x)	O(n)
+arr.remove(x)	O(n)
+x in arr	O(n)
+arr.sort()	O(n log n) worst case
+arr.reverse()	O(n)
+arr.copy()	O(n)
+arr[a:b]	O(k), where k is slice length
+Python dictionary and set operations
+Operation	Average time
+Dictionary lookup	O(1)
+Dictionary insertion	O(1)
+Dictionary deletion	O(1)
+Set membership	O(1)
+Set insertion	O(1)
+Set deletion	O(1)
+These operations can have O(n) worst-case behavior due to hash collisions or resizing-related details. For everyday algorithm analysis, average-case O(1) is the standard assumption.
+Part 7: Complexity of Sorting Algorithms
+Sorting algorithms are among the most important examples of algorithm analysis.
+
+You will study their implementations in your Searching and Sorting level, but you should understand their complexity now.
+20. Sorting Algorithms Comparison
+Algorithm	Best	Average	Worst	Auxiliary space
+Bubble Sort (optimized)	O(n)	O(n²)	O(n²)	O(1)
+Selection Sort	O(n²)	O(n²)	O(n²)	O(1)
+Insertion Sort	O(n)	O(n²)	O(n²)	O(1)
+Merge Sort	O(n log n)	O(n log n)	O(n log n)	O(n)
+Quick Sort	O(n log n)	O(n log n)	O(n²)	O(log n) average stack
+Heap Sort	O(n log n)	O(n log n)	O(n log n)	O(1)
+These are standard array-based implementations. Quick Sort's stack usage depends on partition balance and implementation.
+20.1 Bubble Sort
+Repeatedly compares adjacent elements and swaps them if they are in the wrong order.
+dev.to
+
+
+Complexities:
+- Best: O(n) with an early-exit optimization.
+- Average: O(n²).
+- Worst: O(n²).
+20.2 Selection Sort
+Repeatedly finds the smallest remaining element and places it in the correct position.
+iq.opengenus.org
+
+
+Complexities:
+- Best: O(n²).
+- Average: O(n²).
+- Worst: O(n²).
+20.3 Insertion Sort
+Builds a sorted section by inserting each new element into its correct position.
+boardinfinity.com
+
+
+Complexities:
+- Best: O(n).
+- Average: O(n²).
+- Worst: O(n²).
+20.4 Merge Sort
+Divides the array into smaller sections, sorts them, and merges them.
+wasilzafar.com
+
+
+Complexities:
+- Best: O(n log n).
+- Average: O(n log n).
+- Worst: O(n log n).
+- Auxiliary space: O(n) for a typical array implementation.
+20.5 Quick Sort
+Selects a pivot, partitions elements around it, and recursively sorts the partitions.
+wasilzafar.com
+
+
+Complexities:
+- Best: O(n log n).
+- Average: O(n log n).
+- Worst: O(n²).
+Important takeaway
+You don't need to memorize every sorting implementation yet. At this stage, understand why some algorithms grow faster than others.
+
+You will implement and dry-run each sorting algorithm in the dedicated sorting level.
+Part 8: Comparing Algorithm Efficiency
+21. Comparing Two Solutions to the Same Problem
+Consider finding whether an array contains duplicates.
+Solution A: Nested loops
+def contains_duplicate(arr):    for i in range(len(arr)):        for j in range(i + 1, len(arr)):            if arr[i] == arr[j]:                return True    return False
+
+
+Time: O(n²).
+
+Auxiliary space: O(1).
+Solution B: Using a set
+def contains_duplicate(arr):    seen = set()    for number in arr:        if number in seen:            return True        seen.add(number)    return False
+
+
+Time: O(n) average.
+
+Auxiliary space: O(n).
+Comparison
+Factor	Solution A	Solution B
+Technique	Nested loops	Hashing
+Time	O(n²)	O(n) average
+Space	O(1)	O(n)
+Memory usage	Lower	Higher
+Efficiency for large arrays	Generally lower	Generally higher
+This is the type of comparison you should learn to make when solving LeetCode problems.
+22. How to Improve an Algorithm
+There are several common techniques for reducing complexity.
+Technique	Purpose	Example
+Hashing	Reduce repeated searching	Two Sum
+Two pointers	Avoid unnecessary nested loops	Move Zeroes
+Sliding window	Reuse previous calculations	Maximum subarray sum of fixed size
+Binary search	Reduce search space	Search in sorted array
+Prefix sums	Avoid repeated range calculations	Range Sum Query
+Dynamic programming	Avoid repeated subproblems	Fibonacci
+Sorting	Make certain problems easier	Pair sum problems
+You'll study these techniques in detail in subsequent DSA levels.
+Part 9: Recurrence Relations and Advanced Analysis
+23. What is a Recurrence Relation?
+A recurrence relation describes the running time of a recursive algorithm in terms of smaller input sizes.
+
+It is especially useful for analyzing:
+- Recursive binary search.
+- Merge sort.
+- Quick sort.
+- Divide-and-conquer algorithms.
+- Recursive mathematical problems.
+Example 1: Binary Search
+Binary search divides the problem into approximately half.
+\[
+T(n)=T(n/2)+O(1)
+\]
+
+Solution:
+\[
+\boxed{O(\log n)}
+\]
+
+Example 2: Merge Sort
+Merge sort divides the array into two halves and merges them.
+\[
+T(n)=2T(n/2)+O(n)
+\]
+
+Solution:
+\[
+\boxed{O(n\log n)}
+\]
+
+Example 3: Recursive Fibonacci
+\[
+T(n)=T(n-1)+T(n-2)+O(1)
+\]
+
+Solution:
+\[
+\boxed{O(2^n)}
+\]
+
+23.1 Introduction to the Master Theorem
+The Master Theorem helps solve certain divide-and-conquer recurrence relations.
+
+General form:
+\[
+T(n)=aT(n/b)+O(n^d)
+\]
+
+Where:
+- a = Number of recursive subproblems.
+- b = Factor by which input size is reduced.
+- n^d = Work performed outside recursive calls.
+Three common cases:
+Condition	Complexity
+\(a>b^d\)	\(O(n^{\log_b a})\)
+\(a=b^d\)	\(O(n^d\log n)\)
+\(a<b^d\)	\(O(n^d)\)
+For example, merge sort:
+\[
+T(n)=2T(n/2)+O(n)
+\]
+
+Here:
+- \(a=2\)
+- \(b=2\)
+- \(d=1\)
+Since \(2=2^1\), we use the second case.
+\[
+\boxed{O(n\log n)}
+\]
+
+You don't need to master every recurrence-solving method immediately. However, understanding the Master Theorem will be useful when you study advanced algorithms.
+Part 10: Practice Exercises
+Now comes the most important part: testing whether you can analyze code independently.
+
+Instructions: For every question, identify:
+1. Time complexity.
+2. Auxiliary space complexity.
+3. Number of loop iterations, where applicable.
+4. The reason behind your answer.
+Complexity analysis challenge
+12 questions
+
+Attempted and understood
+
+0/12
+
+Question 1 — Constant time
+
+
+Question 2 — Linear time
+
+
+Question 3 — Two consecutive loops
+
+
+Question 4 — Logarithmic
+
+
+Question 5 — Nested loops
+
+
+Question 6 — Different loop limits
+
+
+Question 7 — Dependent nested loop
+
+
+Question 8 — Logarithmic nested loops
+
+
+Question 9 — Creating a new list
+
+
+Question 10 — Recursive factorial
+
+
+Question 11 — Recursive Fibonacci
+
+
+Question 12 — Binary search

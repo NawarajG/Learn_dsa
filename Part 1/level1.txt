@@ -1,0 +1,1328 @@
+Level 1: Programming Fundamentals — Complete DSA Study Notes with Python
+Level 1
+Beginner to Intermediate
+Python
+
+This is your first major stage of learning Data Structures and Algorithms (DSA).
+
+The objective is not simply to learn Python syntax. It is to develop the programming logic, analytical thinking, and problem-solving skills required to solve DSA problems independently.
+
+By completing this level, you should be comfortable taking a problem, understanding its requirements, designing an approach, writing Python code, testing it, and explaining how it works.
+1. What you will learn
+No.	Topic	Main objective
+1	Variables and Data Types	Store and manipulate information
+2	Operators and Expressions	Perform calculations and comparisons
+3	Conditional Statements	Make logical decisions
+4	Loops	Repeat operations efficiently
+5	Nested Loops	Handle repeated operations inside loops
+6	Functions	Organize and reuse logic
+7	Parameters and Return Values	Pass and receive information
+8	Variable Scope	Understand where variables are accessible
+9	Recursion Fundamentals	Solve problems through smaller subproblems
+10	Arrays and Strings	Process collections of data
+11	Input and Output	Read input and produce output
+12	Basic Debugging	Find and fix programming errors
+13	Writing Reusable Code	Develop clean and maintainable solutions
+Part 1: Essential Notes
+1. Variables and Data Types
+1.1 What is a variable?
+A variable is a name that refers to an object stored in memory. It allows us to store and access data during program execution.
+name = "Nawaraj"age = 22height = 5.8is_student = True
+
+
+Here:
+- name stores a string.
+- age stores an integer.
+- height stores a floating-point number.
+- is_student stores a Boolean value.
+1.2 Python data types
+Data type	Description	Example
+int	Whole numbers	10, -5, 100
+float	Decimal numbers	10.5, 3.14
+str	Text	"""Python"""
+bool	True or False	True, False
+NoneType	Absence of a value	None
+list	Ordered, mutable collection	[1, 2, 3]
+tuple	Ordered, immutable collection	(1, 2, 3)
+set	Collection of unique elements	{1, 2, 3}
+dict	Key-value collection	"{""name"": ""Ram""}"
+1.3 Checking data types
+Use type() to identify the type of an object.
+number = 100price = 99.5name = "Python"print(type(number))print(type(price))print(type(name))
+
+
+Output:
+<class 'int'>
+<class 'float'>
+<class 'str'>
+
+
+1.4 Type conversion
+Converting one data type into another is called type casting.
+x = "100"number = int(x)print(number + 50)
+
+
+Output:
+150
+
+
+Common conversions:
+int("10")       # 10float("10.5")   # 10.5str(100)        # "100"bool(1)         # Truelist("abc")     # ['a', 'b', 'c']
+
+
+1.5 Mutable vs immutable
+Mutable: An object can be modified after creation.
+
+Examples: list, dict, set.
+
+Immutable: An object cannot be modified after creation.
+
+Examples: int, float, str, tuple, bool.
+numbers = [10, 20, 30]numbers[0] = 100print(numbers)
+
+
+Output:
+[100, 20, 30]
+
+
+Strings are immutable:
+name = "Python"# name[0] = "J"  # TypeError
+
+
+1.6 Important: Equality vs identity
+- == checks whether values are equal.
+- is checks whether two references point to the same object.
+a = [1, 2, 3]b = [1, 2, 3]c = aprint(a == b)  # Trueprint(a is b)  # Falseprint(a is c)  # True
+
+
+Use is None when checking for None.
+Practice questions
+1. Create variables representing your name, age, GPA, and student status.
+2. Convert a string containing a number into an integer.
+3. Swap two variables without using a third variable.
+4. Explain the difference between mutable and immutable objects.
+5. Explain the difference between == and is.
+6. Predict the output of the following:
+x = 10y = xx = 20print(x)print(y)
+
+
+2. Operators and Expressions
+Operators perform operations on variables and values.
+2.1 Arithmetic operators
+Operator	Meaning	Example	Result
++	Addition	10 + 5	15
+-	Subtraction	10 - 5	5
+*	Multiplication	10 * 5	50
+/	Division	10 / 5	2.0
+//	Floor division	11 // 2	5
+%	Modulus	11 % 2	1
+**	Exponentiation	2 ** 3	8
+Important for DSA:
+
+The modulus operator % is particularly useful.
+number = 17print(number % 2)  # 1
+
+
+Applications:
+- Checking even and odd numbers.
+- Extracting digits.
+- Checking divisibility.
+- Circular array indexing.
+Example: Extracting the last digit.
+number = 12345last_digit = number % 10print(last_digit)
+
+
+Output: 5
+2.2 Comparison operators
+These operators return Boolean values.
+a = 10b = 20print(a == b)  # Falseprint(a != b)  # Trueprint(a > b)   # Falseprint(a < b)   # Trueprint(a >= b)  # Falseprint(a <= b)  # True
+
+
+2.3 Logical operators
+Operator	Meaning
+and	Both conditions must be true
+or	At least one condition must be true
+not	Reverses the Boolean result
+age = 22has_id = Trueif age >= 18 and has_id:    print("Allowed")
+
+
+2.4 Assignment operators
+x = 10x += 5   # x = x + 5x -= 2   # x = x - 2x *= 2   # x = x * 2x //= 3  # x = x // 3
+
+
+2.5 Membership operators
+numbers = [10, 20, 30]print(20 in numbers)      # Trueprint(50 not in numbers)  # True
+
+
+2.6 Bitwise operators
+These operate on binary representations of integers.
+Operator	Meaning
+&	Bitwise AND
+\|	Bitwise OR
+^	Bitwise XOR
+~	Bitwise NOT
+<<	Left shift
+>>	Right shift
+Example:
+a = 5       # 0101b = 3       # 0011print(a & b)  # 1print(a | b)  # 7print(a ^ b)  # 6
+
+
+Bit manipulation will become much more important in a later DSA level.
+2.7 Operator precedence
+Python evaluates operators according to precedence rules.
+result = 10 + 5 * 2print(result)
+
+
+Output:
+20
+
+
+Multiplication happens before addition.
+
+Use parentheses to make expressions clear.
+result = (10 + 5) * 2print(result)  # 30
+
+
+Practice questions
+1. Check whether a number is divisible by both 3 and 5.
+2. Extract the last digit of a number.
+3. Extract the last two digits of a number.
+4. Calculate the square and cube of a number.
+5. Swap two numbers using arithmetic operators.
+6. Find the remainder when 157 is divided by 10.
+7. Predict the output of 10 + 5 * 2 ** 2.
+3. Conditional Statements
+Conditional statements allow programs to make decisions.
+3.1 if statement
+age = 20if age >= 18:    print("Adult")
+
+
+3.2 if-else statement
+number = 7if number % 2 == 0:    print("Even")else:    print("Odd")
+
+
+3.3 if-elif-else statement
+marks = 75if marks >= 80:    print("Distinction")elif marks >= 60:    print("First Division")elif marks >= 40:    print("Pass")else:    print("Fail")
+
+
+3.4 Nested conditions
+A condition inside another condition is called a nested condition.
+number = 15if number > 0:    if number % 5 == 0:        print("Positive and divisible by 5")
+
+
+3.5 Multiple conditions
+age = 22citizenship = Trueif age >= 18 and citizenship:    print("Eligible")
+
+
+3.6 Ternary operator
+A shorter way to write simple conditional expressions.
+number = 10result = "Even" if number % 2 == 0 else "Odd"print(result)
+
+
+3.7 Truthy and falsy values
+In Python, some values are considered false in conditions.
+
+Falsy values include:
+FalseNone00.0""[]{}set()
+
+
+Most other values are truthy.
+numbers = []if numbers:    print("List is not empty")else:    print("List is empty")
+
+
+3.8 Match-case
+Useful for handling multiple fixed choices.
+day = 3match day:    case 1:        print("Sunday")    case 2:        print("Monday")    case 3:        print("Tuesday")    case _:        print("Invalid day")
+
+
+Practice questions
+1. Check whether a number is positive, negative, or zero.
+2. Check whether a number is even or odd.
+3. Find the largest among three numbers.
+4. Check whether a year is a leap year.
+5. Check whether a character is a vowel or consonant.
+6. Check whether a number is divisible by 3, 5, both, or neither.
+7. Create a simple calculator using conditional statements.
+8. Check whether three sides can form a valid triangle.
+4. Loops (for and while)
+Loops execute a block of code repeatedly.
+
+They are extremely important in DSA because most algorithms involve processing collections of data.
+4.1 for loop
+Used when iterating over a sequence or a known range.
+for i in range(1, 6):    print(i)
+
+
+Output:
+1
+2
+3
+4
+5
+
+
+Understanding range()
+range(start, stop, step)
+
+
+Examples:
+range(5)        # 0, 1, 2, 3, 4range(1, 6)     # 1, 2, 3, 4, 5range(2, 11, 2) # 2, 4, 6, 8, 10range(10, 0, -1)
+
+
+Remember: The stop value is excluded.
+4.2 while loop
+Used when repetition depends on a condition.
+i = 1while i <= 5:    print(i)    i += 1
+
+
+4.3 break
+Terminates the loop immediately.
+for i in range(1, 10):    if i == 5:        break    print(i)
+
+
+4.4 continue
+Skips the current iteration.
+for i in range(1, 6):    if i == 3:        continue    print(i)
+
+
+Output:
+1
+2
+4
+5
+
+
+4.5 pass
+Acts as a placeholder without performing an operation.
+for i in range(5):    pass
+
+
+4.6 Loop with else
+The else block executes when a loop finishes normally, without being terminated by break.
+for i in range(5):    print(i)else:    print("Loop completed")
+
+
+4.7 Important DSA pattern: Accumulator
+An accumulator stores a running result.
+total = 0for i in range(1, 6):    total += iprint(total)
+
+
+Output: 15
+4.8 Important DSA pattern: Counter
+count = 0for i in range(1, 11):    if i % 2 == 0:        count += 1print(count)
+
+
+Output: 5
+4.9 Important DSA pattern: Searching
+numbers = [10, 20, 30, 40, 50]target = 30found = Falsefor number in numbers:    if number == target:        found = True        breakprint(found)
+
+
+Practice questions
+1. Print numbers from 1 to N.
+2. Print numbers from N to 1.
+3. Calculate the sum of the first N natural numbers.
+4. Calculate the factorial of a number.
+5. Print the multiplication table of a number.
+6. Count even and odd numbers between 1 and N.
+7. Find the sum of all even numbers in a range.
+8. Reverse a number.
+9. Count the digits of a number.
+10. Calculate the sum of digits.
+11. Check whether a number is prime.
+12. Generate the Fibonacci sequence.
+5. Nested Loops
+A nested loop is a loop inside another loop.
+for i in range(1, 4):    for j in range(1, 4):        print(i, j)
+
+
+The inner loop completes all its iterations for every iteration of the outer loop.
+5.1 Pattern programming
+Right-angled triangle:
+for i in range(1, 6):    for j in range(i):        print("*", end="")    print()
+
+
+Output:
+*
+**
+***
+****
+*****
+
+
+Number triangle:
+for i in range(1, 6):    for j in range(1, i + 1):        print(j, end="")    print()
+
+
+Output:
+1
+12
+123
+1234
+12345
+
+
+5.2 Nested loops in DSA
+Consider comparing every element with every other element.
+numbers = [1, 2, 3]for i in range(len(numbers)):    for j in range(len(numbers)):        print(numbers[i], numbers[j])
+
+
+There are 3 × 3 = 9 comparisons.
+
+Important complexity concept:
+- One loop over N elements: usually \(O(n)\).
+- Two nested loops over N elements: usually \(O(n^2)\).
+- Three nested loops over N elements: usually \(O(n^3)\).
+This is an initial intuition; actual complexity depends on the number of iterations.
+Practice questions
+1. Print a square star pattern.
+2. Print an inverted triangle.
+3. Print a number pyramid.
+4. Print a multiplication table from 1 to 10.
+5. Print all pairs of elements in a list.
+6. Find duplicate elements using nested loops.
+7. Print all possible pairs whose sum equals a target.
+8. Print a hollow square pattern.
+6. Functions
+A function is a reusable block of code designed to perform a particular task.
+
+Functions help break large problems into smaller, manageable parts.
+6.1 Defining and calling functions
+def greet():    print("Hello, Python!")greet()
+
+
+- def defines a function.
+- greet is the function name.
+- greet() calls the function.
+6.2 Functions with parameters
+def greet(name):    print("Hello", name)greet("Nawaraj")
+
+
+Here, name is a parameter and "Nawaraj" is an argument.
+6.3 Return statement
+The return statement sends a result back to the caller.
+def add(a, b):    return a + bresult = add(10, 20)print(result)
+
+
+Output:
+30
+
+
+Difference between print and return:
+- print() displays information.
+- return gives a value back to the calling code.
+This distinction is very important in DSA.
+6.4 Default parameters
+def greet(name="Guest"):    print(f"Hello, {name}")greet()greet("Ram")
+
+
+6.5 Positional and keyword arguments
+def introduce(name, age):    print(name, age)introduce("Ram", 22)introduce(age=22, name="Ram")
+
+
+6.6 Multiple return values
+def calculate(a, b):    return a + b, a - baddition, subtraction = calculate(10, 5)print(addition)print(subtraction)
+
+
+Python returns these values as a tuple.
+6.7 Lambda functions
+Small anonymous functions.
+square = lambda x: x * xprint(square(5))
+
+
+Output: 25
+6.8 Built-in vs user-defined functions
+Built-in functions:
+print()len()max()min()sum()sorted()range()type()
+
+
+User-defined functions:
+def find_maximum(a, b):    if a > b:        return a    return b
+
+
+6.9 Why functions matter in DSA
+Suppose you need to find the maximum element in multiple arrays.
+
+Instead of writing the same logic repeatedly:
+def find_maximum(numbers):    maximum = numbers[0]    for number in numbers:        if number > maximum:            maximum = number    return maximumprint(find_maximum([10, 20, 5]))print(find_maximum([100, 50, 200]))
+
+
+You write the logic once and reuse it.
+Practice questions
+1. Write a function to add two numbers.
+2. Write a function to check even or odd.
+3. Write a function to find the maximum of three numbers.
+4. Write a function to calculate factorial.
+5. Write a function to check whether a number is prime.
+6. Write a function to reverse a string.
+7. Write a function to find the sum of a list.
+8. Write a function to count vowels in a string.
+9. Write a function to find the second-largest number.
+10. Write a function to check whether a string is a palindrome.
+7. Parameters and Return Values
+This topic deserves separate attention because almost every DSA problem involves functions receiving input and returning an answer.
+7.1 Parameters vs arguments
+def multiply(a, b):    return a * bmultiply(5, 4)
+
+
+- a and b: Parameters.
+- 5 and 4: Arguments.
+7.2 Positional arguments
+Values are passed according to their positions.
+def subtract(a, b):    return a - bprint(subtract(10, 5))
+
+
+7.3 Keyword arguments
+Values are passed using parameter names.
+print(subtract(b=5, a=10))
+
+
+7.4 *args
+Allows a function to receive multiple positional arguments.
+def calculate_sum(*numbers):    return sum(numbers)print(calculate_sum(10, 20, 30, 40))
+
+
+Output: 100
+7.5 **kwargs
+Allows a function to receive multiple keyword arguments.
+def display_info(**details):    for key, value in details.items():        print(key, value)display_info(name="Ram", age=22, city="Kathmandu")
+
+
+7.6 Return vs no return
+def first():    print("Hello")def second():    return "Hello"a = first()b = second()print(a)  # Noneprint(b)  # Hello
+
+
+A function without an explicit return statement returns None.
+7.7 Passing mutable objects to functions
+Python passes object references by assignment. If a function modifies a mutable object, the caller can observe that change.
+def update_list(numbers):    numbers.append(100)values = [10, 20, 30]update_list(values)print(values)
+
+
+Output:
+[10, 20, 30, 100]
+
+
+This matters when implementing algorithms that modify arrays in place.
+Practice questions
+1. Write a function accepting a list and returning its sum.
+2. Write a function accepting a list and returning its maximum.
+3. Write a function that accepts any number of integers using *args.
+4. Write a function that returns both minimum and maximum.
+5. Write a function that modifies a list by removing its last element.
+6. Write a function that accepts a target and a list, then returns whether the target exists.
+8. Scope of Variables
+Scope determines where a variable can be accessed.
+8.1 Local variables
+Created inside a function.
+def display():    message = "Hello"    print(message)display()
+
+
+The variable message is local to display().
+8.2 Global variables
+Created outside functions.
+name = "Python"def display():    print(name)display()
+
+
+8.3 The global keyword
+Used when you want to reassign a global variable inside a function.
+count = 0def increment():    global count    count += 1increment()print(count)
+
+
+Output: 1
+8.4 The nonlocal keyword
+Used to modify a variable from an enclosing function.
+def outer():    count = 10    def inner():        nonlocal count        count += 1    inner()    print(count)outer()
+
+
+Output: 11
+8.5 LEGB rule
+Python searches for variables in this order:
+Letter	Scope	Meaning
+L	Local	Current function
+E	Enclosing	Outer function
+G	Global	Module-level scope
+B	Built-in	Python built-in names
+Practice questions
+1. Create a local variable inside a function.
+2. Access a global variable from a function.
+3. Modify a global variable using global.
+4. Create nested functions and modify an enclosing variable using nonlocal.
+5. Explain the LEGB rule with an example.
+6. Predict the output:
+x = 10def test():    x = 20    print(x)test()print(x)
+
+
+9. Recursion Fundamentals
+Very important for DSA
+Recursion is a programming technique in which a function calls itself to solve a smaller version of the same problem.
+
+Many important DSA topics use recursion:
+- Tree traversal
+- Binary search
+- Merge sort
+- Quick sort
+- Backtracking
+- Graph traversal
+- Dynamic programming
+9.1 Basic recursive function
+def countdown(n):    if n == 0:        return    print(n)    countdown(n - 1)countdown(5)
+
+
+Output:
+5
+4
+3
+2
+1
+
+
+9.2 Two essential components of recursion
+Every properly designed recursive solution needs:
+
+1. Base case
+
+The condition that stops recursion.
+
+2. Recursive case
+
+The part where the function calls itself with a smaller or simpler problem.
+
+Without a valid base case, recursion may continue until Python raises a RecursionError.
+9.3 Factorial using recursion
+Mathematical definition:
+\[
+n! = n \times (n-1)!
+\]
+
+Base case:
+\[
+0! = 1
+\]
+
+Python implementation:
+def factorial(n):    if n == 0 or n == 1:        return 1    return n * factorial(n - 1)print(factorial(5))
+
+
+Output:
+120
+
+
+9.4 Understanding the call stack
+Consider:
+def factorial(n):    if n == 1:        return 1    return n * factorial(n - 1)print(factorial(4))
+
+
+The recursive calls go down:
+Recursive calls (going down)
+factorial(4)
+4 × factorial(3)
+
+factorial(3)
+3 × factorial(2)
+
+factorial(2)
+2 × factorial(1)
+
+factorial(1) = 1
+Base case reached
+
+Returning (going up)
+1 × 2 × 3 × 4 = 24
+
+9.5 Sum of natural numbers
+def sum_n(n):    if n == 0:        return 0    return n + sum_n(n - 1)print(sum_n(5))
+
+
+Output: 15
+9.6 Fibonacci using recursion
+def fibonacci(n):    if n <= 1:        return n    return fibonacci(n - 1) + fibonacci(n - 2)for i in range(7):    print(fibonacci(i), end=" ")
+
+
+Output:
+0 1 1 2 3 5 8
+
+
+Note: This basic recursive implementation is inefficient for large n because it repeats many calculations. We'll optimize it later.
+9.7 Recursion vs iteration
+Recursion	Iteration
+Function calls itself	Uses loops
+Uses call stack	Usually uses less auxiliary memory
+Often natural for trees	Often natural for simple repetition
+Can cause recursion-depth errors	Doesn't have recursive call-depth limits
+Recursion practice questions
+1. Print numbers from N to 1.
+2. Print numbers from 1 to N.
+3. Find the factorial of N.
+4. Find the sum of N natural numbers.
+5. Calculate \(a^b\) recursively.
+6. Find the Nth Fibonacci number.
+7. Count the digits of a number recursively.
+8. Find the sum of digits recursively.
+9. Reverse a string recursively.
+10. Check whether a string is a palindrome recursively.
+10. Arrays and Strings
+Core DSA foundation
+This is one of the most important sections of Level 1.
+10.1 What is an array?
+An array is a data structure used to store multiple elements in an ordered collection.
+
+In Python, we commonly use lists to learn array-based DSA.
+numbers = [10, 20, 30, 40, 50]
+
+
+10.2 Array indexing
+Python uses zero-based indexing.
+Example array
+10
+Index 0
+
+20
+Index 1
+
+30
+Index 2
+
+40
+Index 3
+
+50
+Index 4
+
+
+Indexing starts at 0, not 1.
+
+numbers = [10, 20, 30, 40, 50]print(numbers[0])   # 10print(numbers[2])   # 30print(numbers[-1])  # 50
+
+
+10.3 Traversing an array
+Traversal means visiting each element.
+
+Using values:
+numbers = [10, 20, 30, 40]for number in numbers:    print(number)
+
+
+Using indexes:
+for i in range(len(numbers)):    print(numbers[i])
+
+
+Both approaches are important.
+10.4 Updating array elements
+numbers = [10, 20, 30]numbers[1] = 100print(numbers)
+
+
+Output:
+[10, 100, 30]
+
+
+10.5 Inserting elements
+numbers = [10, 20, 40]numbers.insert(2, 30)print(numbers)
+
+
+Output:
+[10, 20, 30, 40]
+
+
+10.6 Deleting elements
+numbers = [10, 20, 30, 40]numbers.remove(20)  # Removes by valuenumbers.pop(1)      # Removes by indexprint(numbers)
+
+
+10.7 Array operations
+Operation	Python	Typical complexity
+Access by index	arr[i]	O(1)
+Update by index	arr[i] = x	O(1)
+Search by value	x in arr	O(n)
+Append at end	arr.append(x)	Amortized O(1)
+Insert at beginning	arr.insert(0, x)	O(n)
+Delete by index	arr.pop(i)	O(n) for arbitrary index
+Get length	len(arr)	O(1)
+These are typical Python list complexities. We'll study complexity analysis properly in Level 3.
+10.8 Finding maximum and minimum
+numbers = [10, 50, 20, 80, 30]maximum = numbers[0]minimum = numbers[0]for number in numbers:    if number > maximum:        maximum = number    if number < minimum:        minimum = numberprint("Maximum:", maximum)print("Minimum:", minimum)
+
+
+10.9 Linear search
+Searching for an element one by one.
+def linear_search(arr, target):    for i in range(len(arr)):        if arr[i] == target:            return i    return -1numbers = [10, 20, 30, 40]print(linear_search(numbers, 30))
+
+
+Output: 2
+
+Here, -1 means the element was not found.
+10.10 Reversing an array
+Using slicing:
+numbers = [10, 20, 30, 40]reversed_numbers = numbers[::-1]print(reversed_numbers)
+
+
+However, for DSA, you must also learn to reverse an array manually.
+
+Using two pointers:
+def reverse_array(arr):    left = 0    right = len(arr) - 1    while left < right:        arr[left], arr[right] = arr[right], arr[left]        left += 1        right -= 1    return arrnumbers = [10, 20, 30, 40]print(reverse_array(numbers))
+
+
+This introduces the two-pointer technique, which will become important later.
+10.11 Two-dimensional arrays
+A two-dimensional array is a collection of rows and columns.
+matrix = [    [1, 2, 3],    [4, 5, 6],    [7, 8, 9]]print(matrix[0][0])  # 1print(matrix[1][2])  # 6print(matrix[2][1])  # 8
+
+
+Traversing a matrix:
+for row in matrix:    for element in row:        print(element, end=" ")    print()
+
+
+10.12 Strings
+A string is an immutable sequence of characters.
+name = "Python"
+
+
+Indexing:
+print(name[0])   # Pprint(name[-1])  # n
+
+
+Slicing:
+print(name[0:3])  # Pytprint(name[::-1]) # nohtyP
+
+
+10.13 Important string methods
+text = "Hello Python"print(text.lower())print(text.upper())print(text.strip())print(text.replace("Python", "World"))print(text.split())
+
+
+Other useful methods:
+- find()
+- count()
+- startswith()
+- endswith()
+- isalpha()
+- isdigit()
+- isalnum()
+10.14 Palindrome checking
+A palindrome reads the same forward and backward.
+def is_palindrome(text):    return text == text[::-1]print(is_palindrome("madam"))  # Trueprint(is_palindrome("hello"))  # False
+
+
+For DSA, also implement it using two pointers:
+def is_palindrome(text):    left = 0    right = len(text) - 1    while left < right:        if text[left] != text[right]:            return False        left += 1        right -= 1    return True
+
+
+10.15 Character frequency
+text = "programming"frequency = {}for char in text:    frequency[char] = frequency.get(char, 0) + 1print(frequency)
+
+
+This introduces a Python dictionary, which prepares you for hash maps in a later DSA level.
+10.16 Anagram checking
+Two strings are anagrams if they contain the same characters with the same frequencies.
+def is_anagram(s1, s2):    return sorted(s1) == sorted(s2)print(is_anagram("listen", "silent"))
+
+
+Output: True
+Array and string practice questions
+Array problems
+1. Find the sum of all elements.
+2. Find the maximum element.
+3. Find the minimum element.
+4. Find the second-largest element.
+5. Count even and odd elements.
+6. Search for a target element.
+7. Reverse an array without using slicing.
+8. Find the average of array elements.
+9. Count occurrences of a target.
+10. Remove duplicates while preserving order.
+11. Find the missing number from a sequence.
+12. Move all zeros to the end.
+13. Find two elements whose sum equals a target.
+14. Merge two sorted arrays.
+15. Check whether an array is sorted.
+String problems
+16. Reverse a string without slicing.
+17. Check whether a string is a palindrome.
+18. Count vowels and consonants.
+19. Count words in a sentence.
+20. Count the frequency of each character.
+21. Find the first non-repeating character.
+22. Check whether two strings are anagrams.
+23. Remove duplicate characters.
+24. Find the longest word in a sentence.
+25. Find the most frequent character.
+11. Input and Output
+11.1 Taking input
+name = input("Enter your name: ")print("Hello", name)
+
+
+Important: input() always returns a string.
+11.2 Integer input
+number = int(input("Enter a number: "))print(number * 2)
+
+
+11.3 Taking multiple inputs
+a, b = map(int, input().split())print(a + b)
+
+
+Example input:
+10 20
+
+
+Output:
+30
+
+
+11.4 Taking array input
+This is especially important for coding platforms such as LeetCode and HackerRank.
+numbers = list(map(int, input().split()))print(numbers)
+
+
+Input:
+10 20 30 40 50
+
+
+Output:
+[10, 20, 30, 40, 50]
+
+
+11.5 Taking N elements
+n = int(input())numbers = list(map(int, input().split()))print(numbers)
+
+
+For many competitive programming problems, you may need to read input from multiple lines. Understand the input format specified by each problem.
+11.6 Output formatting
+name = "Ram"age = 22print(f"My name is {name} and I am {age} years old.")
+
+
+11.7 Multiple test cases
+Many coding platforms provide multiple test cases.
+t = int(input())for _ in range(t):    n = int(input())    print(n * n)
+
+
+Example input:
+3
+2
+3
+4
+
+
+Output:
+4
+9
+16
+
+
+Practice questions
+1. Read two numbers and print their sum.
+2. Read N integers and find their sum.
+3. Read an array and print it in reverse order.
+4. Read a string and count its characters.
+5. Read multiple test cases and calculate the factorial of each number.
+6. Read a matrix and calculate the sum of all elements.
+12. Basic Debugging
+Debugging is the process of identifying, analyzing, and fixing errors in a program.
+
+Three major types of errors:
+Error	Meaning	Example
+Syntax error	Invalid Python syntax	Missing colon
+Runtime error	Error during execution	Division by zero
+Logical error	Program runs but produces incorrect results	Incorrect formula
+12.1 Syntax error
+Incorrect:
+if x > 5    print(x)
+
+
+Correct:
+if x > 5:    print(x)
+
+
+12.2 Runtime error
+number = 10result = number / 0
+
+
+This produces ZeroDivisionError.
+12.3 Logical error
+numbers = [10, 20, 30]total = 0for number in numbers:    total = numberprint(total)
+
+
+Output:
+30
+
+
+The programmer intended to calculate the sum, but forgot +=.
+
+Correct:
+total = 0for number in numbers:    total += numberprint(total)
+
+
+Output:
+60
+
+
+12.4 Using print debugging
+numbers = [10, 20, 30]total = 0for number in numbers:    print("Current number:", number)    total += number    print("Current total:", total)print("Final result:", total)
+
+
+12.5 Using try-except
+try:    number = int(input("Enter a number: "))    print(number * 2)except ValueError:    print("Please enter a valid integer.")
+
+
+12.6 VS Code debugging
+Learn these features:
+- Breakpoints
+- Continue
+- Step Over
+- Step Into
+- Step Out
+- Variable inspection
+- Call stack
+Important: Don't depend only on print() statements. Learn to trace code manually and use a debugger.
+Debugging practice
+Find and fix the errors:
+
+Problem 1
+numbers = [1, 2, 3, 4, 5]for i in range(len(numbers)):    print(numbers[i + 1])
+
+
+Problem 2
+def add(a, b):    print(a + b)result = add(10, 20)print(result)
+
+
+Problem 3
+number = 5while number >= 1:    print(number)
+
+
+Problem 4
+numbers = [10, 20, 30]maximum = 0for number in numbers:    if number > maximum:        maximum = numberprint(maximum)
+
+
+Think about whether Problem 4 works correctly for an array containing only negative numbers.
+13. Writing Reusable Code
+Writing reusable code means designing programs that can be used multiple times without rewriting the same logic.
+13.1 Avoid code duplication
+Not recommended:
+a = 10b = 20print(a + b)x = 30y = 40print(x + y)
+
+
+Better:
+def add(a, b):    return a + bprint(add(10, 20))print(add(30, 40))
+
+
+13.2 Meaningful variable names
+Avoid:
+a = [10, 20, 30]x = 0
+
+
+Prefer:
+numbers = [10, 20, 30]total = 0
+
+
+13.3 Single responsibility principle
+A function should ideally perform one clearly defined task.
+def calculate_sum(numbers):    return sum(numbers)def calculate_average(numbers):    if not numbers:        return None    return calculate_sum(numbers) / len(numbers)numbers = [10, 20, 30]print(calculate_sum(numbers))print(calculate_average(numbers))
+
+
+13.4 Break large problems into smaller functions
+Example: Student result calculator.
+def calculate_total(marks):    return sum(marks)def calculate_average(marks):    return calculate_total(marks) / len(marks)def check_result(average):    if average >= 40:        return "Pass"    return "Fail"marks = [70, 80, 65, 90, 75]total = calculate_total(marks)average = calculate_average(marks)result = check_result(average)print("Total:", total)print("Average:", average)print("Result:", result)
+
+
+13.5 Important coding habits
+- Use meaningful variable names.
+- Avoid unnecessary global variables.
+- Keep functions focused.
+- Handle edge cases.
+- Avoid unnecessary code duplication.
+- Use appropriate data structures.
+- Write comments where they clarify complex logic.
+- Test normal and unusual inputs.
+Part 2: Essential Problem-Solving Skills
+Knowing Python syntax is not enough. You need to develop a systematic way of solving problems.
+14. The 7-step DSA problem-solving method
+Use this method whenever you encounter a new DSA problem.
+1. Understand the problem
+   
+   Identify what the question is asking.
+2. Identify input and output
+   
+   Determine what information you receive and what you must return.
+3. Work through an example
+   
+   Solve a small example manually.
+4. Develop the logic
+   
+   Write the solution in simple steps or pseudocode.
+5. Implement using Python
+   
+   Convert your logic into working code.
+6. Test edge cases
+   
+   Check empty inputs, negative numbers, duplicates, and boundary conditions where relevant.
+7. Analyze the solution
+   
+   Understand its time and space complexity.
+
+15. Dry Running
+Dry running means manually executing code step by step to understand how variables change.
+
+Example:
+numbers = [2, 4, 6, 8]total = 0for number in numbers:    total += numberprint(total)
+
+
+Dry run:
+Iteration	number	total
+Initial	—	0
+1	2	2
+2	4	6
+3	6	12
+4	8	20
+Output: 20
+
+Practice: Make a habit of creating dry-run tables whenever you encounter unfamiliar logic, particularly recursion, nested loops, and array manipulation.
+16. Edge Cases
+An edge case is an unusual or boundary input that might cause your program to fail.
+
+For example, when finding the maximum element in an array, consider:
+Input	What to consider
+[10, 20, 30]	Normal input
+[5]	Single element
+[-5, -10, -2]	All negative values
+[7, 7, 7]	Duplicate values
+[]	Empty array
+Always ask yourself:
+- What happens if the input is empty?
+- What happens if there is only one element?
+- What if all elements are identical?
+- What if values are negative?
+- What if the target does not exist?
+Not every problem accepts every possible input, so follow the problem's constraints.
+Part 3: Your Level 1 Coding Practice Set
+Here is a structured problem set. Solve these without copying solutions.
+
+Recommended practice
+ Complete these 40 problems before considering Level 1 finished.
+Level 1 problem tracker
+0%
+
+0 of 42 problems completed
+A. Basic programming logic
+Easy
+
+[ ] Swap two numbers
+[ ] Find the largest of three numbers
+[ ] Check even or odd
+[ ] Check positive, negative or zero
+[ ] Check leap year
+[ ] Calculate simple interest
+[ ] Check divisibility by 3 and 5
+[ ] Create a basic calculator
+
+B. Loops and number problems
+Easy
+
+[ ] Print numbers from 1 to N
+[ ] Calculate sum of N natural numbers
+[ ] Calculate factorial
+[ ] Reverse a number
+[ ] Count digits of a number
+[ ] Find sum of digits
+[ ] Check prime number
+[ ] Print Fibonacci sequence
+
+C. Functions and recursion
+Easy–Medium
+
+[ ] Function to find maximum of an array
+[ ] Function to check palindrome
+[ ] Factorial using recursion
+[ ] Sum of numbers using recursion
+[ ] Power of a number using recursion
+[ ] Fibonacci using recursion
+[ ] Reverse a string using recursion
+[ ] Check palindrome using recursion
+
+D. Array problems
+Easy–Medium
+
+[ ] Find maximum and minimum
+[ ] Find second-largest element
+[ ] Reverse an array in place
+[ ] Find the sum and average
+[ ] Implement linear search
+[ ] Count occurrences of an element
+[ ] Move zeros to the end
+[ ] Remove duplicates
+[ ] Check whether an array is sorted
+[ ] Find a pair with a given sum
+
+E. String problems
+Easy–Medium
+
+[ ] Reverse a string
+[ ] Check palindrome
+[ ] Count vowels and consonants
+[ ] Character frequency
+[ ] Check anagrams
+[ ] Remove duplicate characters
+[ ] Find first non-repeating character
+[ ] Find the longest word
+
+Reset practice progress
+Part 4: Mini Projects
+After completing the exercises, build these small projects using the concepts you have learned.
+
+
+1. Calculator
+
+Use functions, operators, and conditional statements.
+
+Features: Addition, subtraction, multiplication, division.
+
+
+
+
+2. Number Guessing Game
+
+Use loops, conditions, and input/output.
+
+Features: Guess checking, attempt counter, hints.
+
+
+
+
+3. Student Marks Management
+
+Use lists, functions, loops, and conditions.
+
+Features: Add marks, calculate total, average, highest and lowest.
+
+
+
+
+4. To-Do List Application
+
+Use lists, functions, and loops.
+
+Features: Add, display, complete, and delete tasks.
+
+
+
+Part 5: Important Python Concepts to Remember for DSA
+Keep this reference handy while solving problems.
+Concept	Python syntax
+Length	len(arr)
+Maximum	max(arr)
+Minimum	min(arr)
+Sum	sum(arr)
+Sorting	sorted(arr)
+Reverse	arr[::-1]
+Append	arr.append(x)
+Remove	arr.remove(x)
+Pop	arr.pop()
+Insert	arr.insert(i, x)
+Index	arr[i]
+Slice	arr[start:end]
+Dictionary lookup	dict.get(key, 0)
+Set	set(arr)
+Enumerate	enumerate(arr)
+Zip	zip(a, b)
+One important rule: Learn to implement the logic manually before relying on built-in functions. For example, implement maximum, minimum, searching, and reversing yourself before using max(), min(), in, and slicing.
+Part 6: Recommended Study Schedule
+I recommend approximately 3–4 weeks for this level, depending on your daily availability.
+Week	Topics	Target
+Week 1	Variables, operators, conditions, loops	15 problems
+Week 2	Nested loops, functions, parameters, scope	10 problems
+Week 3	Recursion, arrays, strings	12 problems
+Week 4	Input/output, debugging, reusable code, mini projects	Remaining problems + projects
+A productive daily routine:
+Daily DSA study — 90 minutes
+Concept learning
+
+20 minutes
+
+
+Code implementation
+
+20 minutes
+
+
+Problem solving
+
+35 minutes
+
+
+Dry run and revision
+
+15 minutes
+
+
+
+Part 7: Level 1 Completion Test
+Before moving to Level 2, test yourself.
+Knowledge assessment
+10 questions
+
+1. What is the time complexity of accessing a Python list element by index?
+O(1)
+O(n)
+O(n²)
+
+
+2. Which keyword sends a result back from a function?
+print
+return
+break
+
+
+3. What is the base case in recursion?
+The first loop
+The stopping condition
+The function parameter
+
+
+4. What does range(1, 5) generate?
+1, 2, 3, 4, 5
+0, 1, 2, 3, 4
+1, 2, 3, 4
+
+
+5. Which Python collection is immutable?
+List
+Dictionary
+Tuple
+
+
+6. What is the output of 17 % 5?
+2
+3
+5
+
+
+7. What does continue do?
+Terminates the entire program
+Skips the current iteration
+Stops the entire loop
+
+
+8. What is the average time complexity of appending to a Python list?
+O(n)
+O(1) amortized
+O(n²)
+
+
+9. What is the purpose of a function?
+To repeat code manually
+To organize and reuse logic
+To store only numbers
+
+
+10. What does an empty list evaluate to in a condition?
+True
+False
+None
+
+
+Submit answersAnswer all 10 questions to see your result.
+My final recommendation
+There is one thing I particularly want you to understand about your DSA journey:
+
+Don't confuse completing a topic with mastering a topic.
+
+For example, after learning arrays, you should be able to receive a problem such as "Move all zeros to the end of an array" and independently:
+1. Understand the problem.
+2. Think of a possible approach.
+3. Write the Python code.
+4. Dry-run it.
+5. Test edge cases.
+6. Explain its complexity.
